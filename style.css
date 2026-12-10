@@ -1,0 +1,160 @@
+/* Roshan AI agent – style.css
+   HTML ke <head> mein ye do lines daalo:
+   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+*/
+
+:root{
+  --sky:#EAF2FB; --paper:#FFFFFF; --ink:#14233B; --muted:#5B6B85;
+  --lamp:#F2A900; --lamp-soft:#FFE7A3; --user:#1F3B66; --line:#D5E1F0;
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+
+body{
+  font-family:'Mukta',system-ui,sans-serif;
+  background:var(--sky);
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+  font-size:17px;
+}
+
+.app{
+  width:100%;
+  max-width:720px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background:var(--paper);
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+
+/* ---------- Header ---------- */
+header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+}
+header h1{font-size:1.3rem;font-weight:800;line-height:1.1}
+header p{font-size:.85rem;color:var(--muted)}
+.spacer{flex:1}
+
+/* ---------- Roshan ka orb (roshni) ---------- */
+.orb{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,#fff 0,var(--lamp-soft) 35%,var(--lamp) 100%);
+  box-shadow:0 0 0 4px var(--lamp-soft),0 0 24px 6px rgba(242,169,0,.45);
+  transition:box-shadow .3s;
+}
+.orb.busy{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{
+  from{box-shadow:0 0 0 4px var(--lamp-soft),0 0 18px 4px rgba(242,169,0,.3)}
+  to  {box-shadow:0 0 0 8px var(--lamp-soft),0 0 40px 14px rgba(242,169,0,.65)}
+}
+
+/* ---------- Buttons ---------- */
+.tool{
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:10px;
+  padding:8px 12px;
+  font:inherit;font-size:.9rem;
+  cursor:pointer;
+}
+.tool[aria-pressed="true"]{background:var(--lamp-soft);border-color:var(--lamp)}
+
+/* ---------- Chat log ---------- */
+#log{
+  flex:1;
+  overflow-y:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.msg{
+  max-width:82%;
+  padding:10px 14px;
+  border-radius:14px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+}
+.bot{
+  align-self:flex-start;
+  background:var(--sky);
+  border-left:4px solid var(--lamp);
+  border-top-left-radius:4px;
+}
+.me{
+  align-self:flex-end;
+  background:var(--user);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+.typing{color:var(--muted);font-style:italic}
+
+/* ---------- Suggestion chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+.chips button{
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:999px;
+  padding:6px 14px;
+  font:inherit;font-size:.9rem;
+  cursor:pointer;
+}
+.chips button:hover{background:var(--lamp-soft);border-color:var(--lamp)}
+
+/* ---------- Input bar ---------- */
+form{
+  display:flex;
+  gap:8px;
+  padding:14px 20px;
+  border-top:1px solid var(--line);
+}
+input[type=text]{
+  flex:1;min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  font:inherit;
+  color:var(--ink);
+  background:var(--paper);
+}
+input[type=text]:focus,
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
+
+.send{
+  background:var(--lamp);
+  color:var(--ink);
+  border:0;
+  border-radius:12px;
+  padding:0 20px;
+  font:inherit;font-weight:800;
+  cursor:pointer;
+}
+.mic{
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:12px;
+  padding:0 14px;
+  font-size:1.1rem;
+  cursor:pointer;
+}
+.mic.on{background:var(--lamp-soft);border-color:var(--lamp)}
+
+/* ---------- Accessibility & mobile ---------- */
+@media (prefers-reduced-motion:reduce){.orb.busy{animation:none}}
+@media (max-width:480px){
+  header{padding:12px 14px}
+  #log{padding:14px}
+  .msg{max-width:90%}
+}
